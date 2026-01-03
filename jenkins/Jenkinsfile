@@ -1,0 +1,109 @@
+pipeline {
+    agent any
+    
+    environment {
+        ENV = 'staging'
+        NODE_VERSION = '18'
+    }
+    
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+        
+        stage('Setup Node.js') {
+            steps {
+                sh '''
+                    nvm use ${NODE_VERSION} || true
+                    node --version
+                    npm --version
+                '''
+            }
+        }
+        
+        stage('Install Dependencies') {
+            steps {
+                sh 'npm ci'
+            }
+        }
+        
+        stage('Install Playwright Browsers') {
+            steps {
+                sh 'npx playwright install --with-deps'
+            }
+        }
+        
+        stage('Run Tests - Chromium') {
+            steps {
+                sh 'npx playwright test --project=chromium'
+            }
+            post {
+                always {
+                    publishHTML([
+                        reportDir: 'playwright-report',
+                        reportFiles: 'index.html',
+                        reportName: 'Playwright Report - Chromium',
+                        keepAll: true
+                    ])
+                    junit 'test-results/junit.xml'
+                }
+            }
+        }
+        
+        stage('Run Tests - Firefox') {
+            steps {
+                sh 'npx playwright test --project=firefox'
+            }
+            post {
+                always {
+                    publishHTML([
+                        reportDir: 'playwright-report',
+                        reportFiles: 'index.html',
+                        reportName: 'Playwright Report - Firefox',
+                        keepAll: true
+                    ])
+                }
+            }
+        }
+        
+        stage('Run Tests - WebKit') {
+            steps {
+                sh 'npx playwright test --project=webkit'
+            }
+            post {
+                always {
+                    publishHTML([
+                        reportDir: 'playwright-report',
+                        reportFiles: 'index.html',
+                        reportName: 'Playwright Report - WebKit',
+                        keepAll: true
+                    ])
+                }
+            }
+        }
+        
+        stage('Archive Test Results') {
+            steps {
+                archiveArtifacts artifacts: 'test-results/**/*', fingerprint: true
+                archiveArtifacts artifacts: 'playwright-report/**/*', fingerprint: true
+            }
+        }
+    }
+    
+    post {
+        always {
+            cleanWs()
+        }
+        success {
+            echo 'All tests passed successfully!'
+        }
+        failure {
+            echo 'Tests failed. Check reports for details.'
+        }
+    }
+}
+
+
+

@@ -1,0 +1,82 @@
+Test Case ID,Test Category,Feature,Test Scenario,Test Description,Preconditions,Test Steps,Expected Result,Priority,Test Type,Status
+TC-LOGIN-001,Functional,Login,Valid Login,Should successfully login with valid credentials,User is on homepage,1. Click on Login link
+2. Wait for login modal to appear
+3. Enter valid username
+4. Enter valid password
+5. Click Log in button
+6. Wait for modal to close
+7. Verify welcome message appears,User should be logged in successfully. Welcome message should display "Welcome {username}".,High,UI,Ready
+TC-LOGIN-002,Functional,Login,Modal Display,Should display login modal when clicking login link,User is on homepage,1. Click on Login link,Login modal should appear with username and password fields visible.,High,UI,Ready
+TC-LOGIN-NEG-001,Negative,Login,Invalid Username,Should fail login with invalid username,User is on homepage,1. Click on Login link
+2. Enter invalid username
+3. Enter any password
+4. Click Log in button,Login should fail. Alert message should indicate error (wrong password or user does not exist).,High,UI,Ready
+TC-LOGIN-NEG-002,Negative,Login,Invalid Password,Should fail login with invalid password,User is on homepage,1. Click on Login link
+2. Enter valid username
+3. Enter invalid password
+4. Click Log in button,Login should fail. Alert message should indicate "Wrong password".,High,UI,Ready
+TC-LOGIN-NEG-003,Negative,Login,Empty Username,Should fail login with empty username,User is on homepage,1. Click on Login link
+2. Leave username field empty
+3. Enter password
+4. Click Log in button,Login should fail. Alert message should be displayed or modal should remain open.,High,UI,Ready
+TC-LOGIN-NEG-004,Negative,Login,Empty Password,Should fail login with empty password,User is on homepage,1. Click on Login link
+2. Enter username
+3. Leave password field empty
+4. Click Log in button,Login should fail. Alert message should be displayed or modal should remain open.,High,UI,Ready
+TC-LOGIN-NEG-005,Negative,Login,Empty Fields,Should fail login with both fields empty,User is on homepage,1. Click on Login link
+2. Leave both fields empty
+3. Click Log in button,Login should fail. Alert message should be displayed or modal should remain open.,High,UI,Ready
+TC-LOGIN-NEG-006,Negative,Login,Non-existent User,Should fail login with non-existent user,User is on homepage,1. Click on Login link
+2. Enter non-existent username
+3. Enter any password
+4. Click Log in button,Login should fail. Alert message should indicate user does not exist or wrong password.,High,UI,Ready
+TC-LOGIN-EDGE-001,Edge Case,Login,Long Username,Should handle very long username (100+ characters),User is on homepage,1. Click on Login link
+2. Enter username with 100+ characters
+3. Enter password
+4. Click Log in button,Should either accept or show appropriate error message for invalid username format.,Medium,UI,Ready
+TC-LOGIN-EDGE-002,Edge Case,Login,Long Password,Should handle very long password (100+ characters),User is on homepage,1. Click on Login link
+2. Enter username
+3. Enter password with 100+ characters
+4. Click Log in button,Should either accept or show appropriate error message.,Medium,UI,Ready
+TC-LOGIN-EDGE-003,Edge Case,Login,Special Characters Username,Should handle special characters in username,User is on homepage,1. Click on Login link
+2. Enter username with special characters (@#123)
+3. Enter password
+4. Click Log in button,Should either accept or show appropriate error message for invalid username format.,Medium,UI,Ready
+TC-LOGIN-EDGE-004,Edge Case,Login,Special Characters Password,Should handle special characters in password,User is on homepage,1. Click on Login link
+2. Enter username
+3. Enter password with special characters (@#123)
+4. Click Log in button,Should either accept or show appropriate error message.,Medium,UI,Ready
+TC-CART-001,Functional,Cart,Add Product,Should add product to cart successfully,User is on homepage,1. Click on a product
+2. Wait for product page to load
+3. Click Add to cart button
+4. Handle alert message
+5. Navigate to cart,Product should be added to cart. Alert should show "Product added". Cart should display the product.,High,UI,Ready
+TC-CART-002,Functional,Cart,Cart Page Display,Should display cart page correctly,User is on homepage,1. Navigate to cart page,Cart page should display with Place Order button and cart table visible.,High,UI,Ready
+TC-CART-003,Functional,Cart,Product Details,Should display product details in cart,User has added product to cart,1. Add product to cart
+2. Navigate to cart page,Product name and price should be displayed correctly in cart.,High,UI,Ready
+TC-CART-004,Functional,Cart,Total Calculation,Should calculate total price correctly with multiple items,User is on homepage,1. Add first product to cart
+2. Go back and add second product to cart
+3. Navigate to cart page,Total price should be sum of all individual product prices.,High,UI,Ready
+TC-CART-005,Functional,Cart,Navigation,Should navigate to cart from homepage,User is on homepage,1. Click on Cart link,User should be redirected to cart page (cart.html).,High,UI,Ready
+TC-CART-NEG-001,Negative,Cart,Empty Cart,Should handle empty cart scenario,User has no products in cart,1. Navigate to cart page,Cart should display empty state. Place order button should be disabled or show appropriate message.,High,UI,Ready
+TC-CART-NEG-002,Negative,Cart,Place Order Empty,Should not allow place order with empty cart,User has empty cart,1. Navigate to cart page
+2. Try to click Place Order button,Should show error or prevent order placement when cart is empty.,High,UI,Ready
+TC-CART-NEG-003,Negative,Cart,Delete Non-existent,Should handle deleting non-existent product,User has empty cart,1. Navigate to cart page
+2. Try to delete product,Should not throw error. Should handle gracefully.,Medium,UI,Ready
+TC-CART-EDGE-001,Edge Case,Cart,Multiple Additions,Should handle adding multiple products (3+),User is on homepage,1. Add 3 or more products to cart
+2. Navigate to cart page,All products should be displayed correctly. Total should be calculated correctly.,Medium,UI,Ready
+TC-CART-EDGE-002,Edge Case,Cart,Delete All,Should handle deleting all products from cart,User has multiple products in cart,1. Navigate to cart page
+2. Delete all products one by one,Cart should become empty. All products should be removed successfully.,Medium,UI,Ready
+TC-CART-EDGE-003,Edge Case,Cart,Cart Persistence,Should maintain cart state after page refresh,User has products in cart,1. Add product to cart
+2. Navigate to cart page
+3. Refresh the page,Cart should maintain its state. Products should still be in cart after refresh.,High,UI,Ready
+TC-CART-EDGE-004,Edge Case,Cart,Rapid Operations,Should handle rapid add/delete operations,User is on homepage,1. Rapidly add and delete products multiple times,Should handle all operations correctly without errors or data corruption.,Low,UI,Ready
+TC-CART-EDGE-005,Edge Case,Cart,Total Verification,Should verify total price with multiple items,User has multiple products in cart,1. Add 3 products to cart
+2. Navigate to cart page
+3. Calculate expected total
+4. Verify displayed total,Displayed total should match calculated sum of all product prices.,High,UI,Ready
+TC-REG-001,Regression,Login & Cart,Complete Flow,Complete user flow - Login, Add to Cart, Verify Cart,User is on homepage,1. Login with valid credentials
+2. Verify login success (welcome message)
+3. Add product to cart
+4. Navigate to cart
+5. Verify product in cart,All steps should complete successfully. User should be logged in and product should be in cart.,High,UI,Ready

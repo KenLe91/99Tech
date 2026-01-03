@@ -1,0 +1,62 @@
+image: mcr.microsoft.com/playwright:v1.40.0-focal
+
+stages:
+  - test
+
+variables:
+  ENV: staging
+
+before_script:
+  - npm ci
+  - npx playwright install --with-deps
+
+test:chromium:
+  stage: test
+  script:
+    - npx playwright test --project=chromium
+  artifacts:
+    when: always
+    paths:
+      - playwright-report/
+      - test-results/
+    reports:
+      junit: test-results/junit.xml
+    expire_in: 30 days
+
+test:firefox:
+  stage: test
+  script:
+    - npx playwright test --project=firefox
+  artifacts:
+    when: always
+    paths:
+      - playwright-report/
+      - test-results/
+    expire_in: 30 days
+
+test:webkit:
+  stage: test
+  script:
+    - npx playwright test --project=webkit
+  artifacts:
+    when: always
+    paths:
+      - playwright-report/
+      - test-results/
+    expire_in: 30 days
+
+test:all:
+  stage: test
+  script:
+    - npx playwright test
+  artifacts:
+    when: always
+    paths:
+      - playwright-report/
+      - test-results/
+    reports:
+      junit: test-results/junit.xml
+    expire_in: 30 days
+
+
+
