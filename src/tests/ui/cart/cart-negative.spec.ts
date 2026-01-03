@@ -29,10 +29,9 @@ test.describe('Cart - Negative Tests', () => {
     const isCartEmpty = await cartPage.isCartEmpty();
     if (isCartEmpty) {
       // Try to click place order (should be disabled or show error)
-      const placeOrderButton = page.locator('.btn-success:has-text("Place Order")');
-      const isEnabled = await placeOrderButton.isEnabled();
-      // Button might be enabled but should show error when clicked
-      if (isEnabled) {
+      // Use CartPage method to check if button is visible
+      const isPlaceOrderVisible = await cartPage.isPlaceOrderButtonVisible();
+      if (isPlaceOrderVisible) {
         await cartPage.clickPlaceOrder();
         // Should show error or not proceed
         await page.waitForTimeout(1000);

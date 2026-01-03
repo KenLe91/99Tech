@@ -1,27 +1,29 @@
 import { test, expect } from '@playwright/test';
 import { HomePage } from '../../../pages/HomePage';
 import { CartPage } from '../../../pages/CartPage';
+import { ProductPage } from '../../../pages/ProductPage';
 
 test.describe('Cart - Edge Cases', () => {
   let homePage: HomePage;
   let cartPage: CartPage;
+  let productPage: ProductPage;
 
   test.beforeEach(async ({ page }) => {
     homePage = new HomePage(page);
     cartPage = new CartPage(page);
+    productPage = new ProductPage(page);
     await homePage.goto();
   });
 
   test('TC-CART-EDGE-001: Should handle adding multiple products', async ({ page }) => {
     // Add multiple products
     for (let i = 0; i < 3; i++) {
-
       await homePage.goto();
       await homePage.clickProductByIndex(i);
       await page.waitForURL('**/prod.html*', { timeout: 10000 });
       
-      page.once('dialog', async (dialog) => await dialog.accept());
-      await page.click('.btn-success:has-text("Add to cart")');
+      // Add to cart using ProductPage method
+      await productPage.addToCart();
       await page.waitForTimeout(5000);
     }
     
@@ -35,9 +37,7 @@ test.describe('Cart - Edge Cases', () => {
     // Add products first
     await homePage.clickProductByIndex(0);
     await page.waitForURL('**/prod.html*', { timeout: 10000 });
-    page.once('dialog', async (dialog) => await dialog.accept());
-    await page.click('.btn-success:has-text("Add to cart")');
-    await page.waitForTimeout(1000);
+    await productPage.addToCart();
     
     // Delete all
     await cartPage.goto();
@@ -51,11 +51,12 @@ test.describe('Cart - Edge Cases', () => {
     // Add product
     await homePage.clickProductByIndex(0);
     await page.waitForURL('**/prod.html*', { timeout: 10000 });
-    const productName = await page.locator('.name').textContent();
     
-    page.once('dialog', async (dialog) => await dialog.accept());
-    await page.click('.btn-success:has-text("Add to cart")');
-    await page.waitForTimeout(1000);
+    // Get product name using ProductPage method
+    const productName = await productPage.getProductTitle();
+    
+    // Add to cart using ProductPage method
+    await productPage.addToCart();
     
     // Go to cart
     await cartPage.goto();
@@ -77,8 +78,9 @@ test.describe('Cart - Edge Cases', () => {
       await homePage.goto();
       await homePage.clickProductByIndex(0);
       await page.waitForURL('**/prod.html*', { timeout: 10000 });
-      page.once('dialog', async (dialog) => await dialog.accept());
-      await page.click('.btn-success:has-text("Add to cart")');
+      
+      // Add to cart using ProductPage method
+      await productPage.addToCart();
       await page.waitForTimeout(500);
       
       await cartPage.goto();
@@ -97,8 +99,9 @@ test.describe('Cart - Edge Cases', () => {
       await homePage.goto();
       await homePage.clickProductByIndex(i);
       await page.waitForURL('**/prod.html*', { timeout: 10000 });
-      page.once('dialog', async (dialog) => await dialog.accept());
-      await page.click('.btn-success:has-text("Add to cart")');
+      
+      // Add to cart using ProductPage method
+      await productPage.addToCart();
       await page.waitForTimeout(1000);
     }
     

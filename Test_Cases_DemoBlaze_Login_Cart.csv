@@ -75,8 +75,10 @@ TC-CART-EDGE-005,Edge Case,Cart,Total Verification,Should verify total price wit
 2. Navigate to cart page
 3. Calculate expected total
 4. Verify displayed total,Displayed total should match calculated sum of all product prices.,High,UI,Ready
-TC-REG-001,Regression,Login & Cart,Complete Flow,Complete user flow - Login, Add to Cart, Verify Cart,User is on homepage,1. Login with valid credentials
+TC-REG-001,Regression,Login & Cart,Complete Flow,Complete user flow - Login, Add to Cart, Verify Cart, Remove All Items,User is on homepage,1. Login with valid credentials
 2. Verify login success (welcome message)
 3. Add product to cart
 4. Navigate to cart
-5. Verify product in cart,All steps should complete successfully. User should be logged in and product should be in cart.,High,UI,Ready
+5. Verify product in cart
+6. Remove all items from cart
+7. Verify cart is empty,All steps should complete successfully. User should be logged in, product should be in cart, and then all items should be removed leaving cart empty.,High,UI,Ready

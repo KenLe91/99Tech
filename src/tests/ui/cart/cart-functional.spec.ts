@@ -1,17 +1,20 @@
 import { test, expect } from '@playwright/test';
 import { HomePage } from '../../../pages/HomePage';
 import { CartPage } from '../../../pages/CartPage';
+import { ProductPage } from '../../../pages/ProductPage';
 import { LoginPage } from '../../../pages/LoginPage';
 import { testData } from '../../../data/test-data';
 
 test.describe('Cart - Functional Tests', () => {
   let homePage: HomePage;
   let cartPage: CartPage;
+  let productPage: ProductPage;
   let loginPage: LoginPage;
 
   test.beforeEach(async ({ page }) => {
     homePage = new HomePage(page);
     cartPage = new CartPage(page);
+    productPage = new ProductPage(page);
     loginPage = new LoginPage(page);
     await homePage.goto();
   });
@@ -21,14 +24,8 @@ test.describe('Cart - Functional Tests', () => {
     await homePage.clickProductByIndex(0);
     await page.waitForURL('**/prod.html*', { timeout: 10000 });
     
-    // Handle add to cart alert
-    page.once('dialog', async (dialog) => {
-      expect(dialog.message()).toContain('Product added');
-      await dialog.accept();
-    });
-    
-    await page.click('.btn-success:has-text("Add to cart")');
-    await page.waitForTimeout(1000);
+    // Add to cart using ProductPage method
+    await productPage.addToCart();
     
     // Navigate to cart
     await cartPage.goto();
@@ -51,11 +48,11 @@ test.describe('Cart - Functional Tests', () => {
     await homePage.clickProductByIndex(0);
     await page.waitForURL('**/prod.html*', { timeout: 10000 });
     
-    const productName = await page.locator('.name').textContent();
+    // Get product name using ProductPage method
+    const productName = await productPage.getProductTitle();
     
-    page.once('dialog', async (dialog) => await dialog.accept());
-    await page.click('.btn-success:has-text("Add to cart")');
-    await page.waitForTimeout(1000);
+    // Add to cart using ProductPage method
+    await productPage.addToCart();
     
     // Go to cart
     await cartPage.goto();
@@ -69,17 +66,13 @@ test.describe('Cart - Functional Tests', () => {
     // Add first product
     await homePage.clickProductByIndex(0);
     await page.waitForURL('**/prod.html*', { timeout: 10000 });
-    page.once('dialog', async (dialog) => await dialog.accept());
-    await page.click('.btn-success:has-text("Add to cart")');
-    await page.waitForTimeout(1000);
+    await productPage.addToCart();
     
     // Go back and add second product
     await homePage.goto();
     await homePage.clickProductByIndex(1);
     await page.waitForURL('**/prod.html*', { timeout: 10000 });
-    page.once('dialog', async (dialog) => await dialog.accept());
-    await page.click('.btn-success:has-text("Add to cart")');
-    await page.waitForTimeout(1000);
+    await productPage.addToCart();
     
     // Go to cart and verify total
     await cartPage.goto();
